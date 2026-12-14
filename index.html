@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>suwon | 보안 담당자 포트폴리오</title>
+<meta name="description" content="스타트업 보안 담당자 소개와 직접 구축한 재현 가능한 보안 실습 랩">
+<style>
+  :root {
+    --bg: #fafaf7; --surface: #ffffff; --text: #1d2330; --muted: #5b6475;
+    --accent: #2563eb; --border: #e3e6ec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1117; --surface: #161b24; --text: #e8ebf1; --muted: #9aa4b5;
+      --accent: #6ea0ff; --border: #262d3a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+    line-height: 1.7;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 20px 80px; }
+  h1 { font-size: 2rem; margin: 0 0 8px; }
+  h2 { font-size: 1.25rem; margin: 48px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .lead { color: var(--muted); font-size: 1.1rem; margin: 0; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin: 12px 0; }
+  .card h3 { margin: 0 0 4px; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--muted); }
+  a { color: var(--accent); }
+  ul { padding-left: 20px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  .table-wrap { overflow-x: auto; }
+  footer { margin-top: 56px; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+
+  <h1>안녕하세요, suwon입니다.</h1>
+  <p class="lead">스타트업의 보안 담당자로서, 투자자 여러분께 우리 회사가 보안을 어떻게 다루는지 소개합니다.</p>
+
+  <h2>왜 보안이 투자 판단에 중요한가</h2>
+  <div class="card">
+    <h3>1. 서비스 중단은 곧 매출 손실</h3>
+    <p>침해 사고로 서비스가 멈추면 고객 신뢰와 매출이 함께 흔들립니다.</p>
+  </div>
+  <div class="card">
+    <h3>2. 고객 데이터는 회사의 자산이자 책임</h3>
+    <p>개인정보 유출은 법적 책임과 평판 손실로 이어집니다.</p>
+  </div>
+  <div class="card">
+    <h3>3. 초기부터 갖춘 보안이 가장 저렴하다</h3>
+    <p>사고가 난 뒤 고치는 것보다, 설계 단계부터 측정하고 대응 체계를 갖추는 편이 비용이 적습니다.</p>
+  </div>
+
+  <h2>지금까지 한 일</h2>
+  <p>보안은 말보다 <strong>다시 만들고 검증할 수 있는 증거</strong>로 보여 드리는 것이 맞다고 생각합니다. 첫 번째 결과물은 다음과 같습니다.</p>
+  <ul>
+    <li>외부와 분리된 보안 실습 랩 구축 (VirtualBox, Ubuntu 24.04 웹서버)</li>
+    <li>랩 전체를 명령 한 줄(<code>vagrant up</code>)로 다시 만들 수 있게 코드화하고, 삭제 후 재구축으로 검증</li>
+    <li>방화벽은 필요한 포트(SSH, 80/tcp)만 허용</li>
+    <li>구축 중 겪은 문제와 해결 과정을 기록으로 남김</li>
+  </ul>
+
+  <h2>근거 자료</h2>
+  <div class="card">
+    <h3><a href="https://github.com/suwon-jang3869/blueteam-lab">코드 저장소</a></h3>
+    <p>랩을 정의한 Vagrantfile과 설치 스크립트, 재구축 방법</p>
+  </div>
+  <div class="card">
+    <h3><a href="https://github.com/suwon-jang3869/blueteam-lab/blob/main/docs/lab-diagram.md">랩 구성도</a></h3>
+    <p>호스트, 가상 네트워크, 웹서버, 방화벽의 관계</p>
+  </div>
+  <div class="card">
+    <h3><a href="https://github.com/suwon-jang3869/blueteam-lab/tree/main/docs/logs">문제 해결 로그</a></h3>
+    <p>문제의 증상, 원인, 해결, 그리고 AI가 틀린 지점까지 솔직하게 기록</p>
+  </div>
+
+  <h2>앞으로의 계획 (13주)</h2>
+  <div class="table-wrap">
+    <table>
+      <tr><th>기간</th><th>단계</th><th>내용</th></tr>
+      <tr><td>1주</td><td>준비</td><td>실습 랩, GitHub 포트폴리오</td></tr>
+      <tr><td>2~4주</td><td>공격 대상 웹앱</td><td>의도한 취약점과 보안 점검</td></tr>
+      <tr><td>5~8주</td><td>SIEM</td><td>수집, 탐지 룰, 대시보드</td></tr>
+      <tr><td>9~10주</td><td>ML 이상 탐지</td><td>데이터셋과 모델을 SIEM에 연결</td></tr>
+      <tr><td>11~12주</td><td>SOAR</td><td>플레이북과 자동 대응</td></tr>
+      <tr><td>13주</td><td>완성</td><td>포트폴리오 공개</td></tr>
+    </table>
+  </div>
+  <p>최종 목표는 <strong>내가 만든 사이트를, 내가 만든 시스템으로 지키는 것</strong>입니다.</p>
+
+  <footer>
+    연락처: <a href="https://github.com/suwon-jang3869">GitHub</a>
+    <!-- 이메일을 공개하고 싶다면 여기에 추가하세요 -->
+  </footer>
+
+</main>
+</body>
+</html>
